@@ -1,14 +1,77 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alta de usuario</title>
-  </head>
-  <body>
-    <main>
-      <h1>Crear cuenta</h1>
-      <!-- Construye aquí el formulario. -->
-    </main>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alta de usuario</title>
+</head>
+
+<body>
+  <main>
+    <h1>Crear cuenta</h1>
+    <form>
+      <p>
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" required minlength="3" maxlength="100">
+      </p>
+
+      <p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </p>
+
+      <p>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" required minlength="8" maxlength="64"
+          aria-describedby="password-ayuda">
+        <small id="password-ayuda">Debe tener entre 8 y 64 caracteres.</small>
+      </p>
+
+      <p>
+        <label for="fecha-nacimiento">Fecha de nacimiento</label>
+        <input id="fecha-nacimiento" name="fecha-nacimiento" type="date" required min="1900-01-01" max="2026-11-30">
+      </p>
+
+      <p>
+        <label for="pais">País</label>
+        <select id="pais" name="pais" required>
+          <option value="" selected disabled>Selecciona un país</option>
+          <option value="es">España</option>
+          <option value="fr">Francia</option>
+          <option value="en">Inglaterra</option>
+          <option value="it">Italia</option>
+        </select>
+      </p>
+
+      <fieldset>
+        <legend>Preferencia de contacto</legend>
+
+        <input id="contacto-email" name="contacto" type="radio" value="email" required>
+        <label for="contacto-email">Email</label>
+
+        <input id="contacto-telefono" name="contacto" type="radio" value="telefono">
+        <label for="contacto-telefono">Teléfono</label>
+      </fieldset>
+
+      <input id="terminos" name="terminos" type="checkbox" required>
+      <label for="terminos">Acepto los términos y condiciones</label>
+
+      <p>
+        <label for="comentarios">Comentarios opcionales</label>
+        <br>
+
+        <textarea id="comentarios" name="comentarios" rows="5" maxlength="500"
+          aria-describedby="ayuda-comentarios"></textarea>
+        <br>
+
+        <small id="ayuda-comentarios">
+          Puedes escribir hasta 500 caracteres.
+        </small>
+      </p>
+      <button type="submit">Crear cuenta</button>
+    </form>
+  </main>
+</body>
+
 </html>

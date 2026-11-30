@@ -3,9 +3,226 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Checkout</title>
+    <title>Checkout | Little Orbit</title>
   </head>
+
   <body>
-    <!-- Construye aquí la pantalla completa. -->
+    <header>
+      <h1>Little Orbit</h1>
+
+      <nav aria-label="Progreso de compra">
+        <ol>
+          <li>Carrito</li>
+          <li aria-current="step">Envío</li>
+          <li>Pago</li>
+        </ol>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="productos-title">
+        <h2 id="productos-title">Resumen de productos</h2>
+
+        <ul>
+          <li>
+            <h3>Teclado mecánico</h3>
+            <p>Cantidad: 1</p>
+            <p>Precio: 80 €</p>
+          </li>
+
+          <li>
+            <h3>Ratón inalámbrico</h3>
+            <p>Cantidad: 2</p>
+            <p>Precio unitario: 25 €</p>
+            <p>Total: 50 €</p>
+          </li>
+
+          <li>
+            <h3>Pantalla gaming</h3>
+            <p>Cantidad: 1</p>
+            <p>Precio: 350 €</p>
+          </li>
+        </ul>
+      </section>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Dirección de envío</legend>
+
+          <p>
+            <label for="nombre">Nombre completo</label>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              autocomplete="name"
+              required
+              minlength="3"
+              maxlength="100"
+            />
+          </p>
+
+          <p>
+            <label for="email">Correo electrónico</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="direccion">Dirección</label>
+            <input
+              id="direccion"
+              name="direccion"
+              type="text"
+              autocomplete="address-line1"
+              required
+              maxlength="150"
+            />
+          </p>
+
+          <p>
+            <label for="ciudad">Ciudad</label>
+            <input
+              id="ciudad"
+              name="ciudad"
+              type="text"
+              autocomplete="address-level2"
+              required
+              maxlength="100"
+            />
+          </p>
+
+          <p>
+            <label for="provincia">Provincia</label>
+            <input
+              id="provincia"
+              name="provincia"
+              type="text"
+              autocomplete="address-level1"
+              required
+              maxlength="100"
+            />
+          </p>
+
+          <p>
+            <label for="codigo-postal">Código postal</label>
+            <input
+              id="codigo-postal"
+              name="codigoPostal"
+              type="text"
+              autocomplete="postal-code"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="pais">País</label>
+            <select
+              id="pais"
+              name="pais"
+              autocomplete="country"
+              required
+            >
+              <option value="">Selecciona un país</option>
+              <option value="ES">España</option>
+              <option value="GB">Reino Unido</option>
+              <option value="PT">Portugal</option>
+              <option value="FR">Francia</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="telefono">Teléfono</label>
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+            />
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Método de envío</legend>
+
+          <p>
+            <input
+              id="envio-estandar"
+              name="metodo-envio"
+              type="radio"
+              value="estandar"
+              checked
+            />
+            <label for="envio-estandar">
+              Envío estándar — 3 a 5 días laborables — Gratis
+            </label>
+          </p>
+
+          <p>
+            <input
+              id="envio-express"
+              name="metodo-envio"
+              type="radio"
+              value="express"
+            />
+            <label for="envio-express">
+              Envío exprés — 1 a 2 días laborables — 9,99 €
+            </label>
+          </p>
+
+          <p>
+            <input
+              id="recogida-tienda"
+              name="metodo-envio"
+              type="radio"
+              value="recogida-tienda"
+            />
+            <label for="recogida-tienda">
+              Recogida en tienda — Disponible hoy — Gratis
+            </label>
+          </p>
+        </fieldset>
+
+        <section aria-labelledby="resumen-economico-title">
+          <h2 id="resumen-economico-title">Resumen económico</h2>
+
+          <dl>
+            <dt>Subtotal</dt>
+            <dd>480,00 €</dd>
+
+            <dt>Envío estándar</dt>
+            <dd>Gratis</dd>
+
+            <dt>Total</dt>
+            <dd>480,00 €</dd>
+          </dl>
+
+          <p>Impuestos incluidos.</p>
+        </section>
+
+        <button type="submit">Confirmar compra</button>
+      </form>
+    </main>
+
+    <footer>
+      <h2>Ayuda e información legal</h2>
+
+      <p>
+        Si tienes algún problema con tu pedido, escribe a
+        <a href="mailto:ayuda@littleorbit.com">
+          ayuda@littleorbit.com
+        </a>.
+      </p>
+
+      <p>
+        Al confirmar la compra, aceptas las condiciones de compra y la
+        política de privacidad de Little Orbit.
+      </p>
+    </footer>
   </body>
 </html>

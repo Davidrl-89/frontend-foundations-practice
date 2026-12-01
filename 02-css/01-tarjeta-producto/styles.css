@@ -1,1 +1,119 @@
-/* Escribe aquí tus estilos. */
+:root {
+  --color-primary: #4f46e5;
+  --color-primary-hover: #3730a3;
+  --color-background: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #d1d5db;
+  --color-focus: #f59e0b;
+
+  --space-small: 0.5rem;
+  --space-medium: 1rem;
+  --space-large: 1.5rem;
+
+  --radius-small: 0.5rem;
+  --radius-large: 1rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  display: grid;
+  min-height: 100vh;
+  padding: var(--space-large);
+  place-items: center;
+}
+
+.product-card {
+  width: min(100%, 24rem);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 10%);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 15%);
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-card__body {
+  padding: var(--space-large);
+}
+
+.product-card__category {
+  margin: 0 0 var(--space-small);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product-card h1 {
+  margin: 0 0 var(--space-small);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.product-card__body > p:not(.product-card__category, .product-card__price) {
+  margin: 0 0 var(--space-medium);
+  color: var(--color-muted);
+}
+
+.product-card__price {
+  margin: 0 0 var(--space-large);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.product-card button {
+  width: 100%;
+  padding: var(--space-medium);
+  color: white;
+  background-color: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-small);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.product-card button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.product-card button:active {
+  transform: scale(0.98);
+}
+
+.product-card button:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.2rem;
+}
